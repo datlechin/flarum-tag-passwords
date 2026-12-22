@@ -1,15 +1,15 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to this project are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 ### Security
 
 - Tag passwords are hashed. The migration hashes existing passwords.
-- Tag passwords were sent to every visitor in the API, as part of the discussion attribute `protectedPasswordTags`.
+- The discussion attribute `protectedPasswordTags` sent tag passwords to every visitor.
 - Locked discussions and posts were only hidden by the frontend. The API now leaves them out or removes their content.
 - Unlock attempts are rate limited.
 

@@ -1,6 +1,6 @@
 # Tag Passwords
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-tag-passwords.svg)](https://packagist.org/packages/datlechin/flarum-tag-passwords) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-tag-passwords.svg)](https://packagist.org/packages/datlechin/flarum-tag-passwords)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-tag-passwords.svg)](https://packagist.org/packages/datlechin/flarum-tag-passwords) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-tag-passwords.svg)](https://packagist.org/packages/datlechin/flarum-tag-passwords) [![Sponsor](https://img.shields.io/github/sponsors/datlechin?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/datlechin)
 
 A [Flarum](https://flarum.org) extension. Protect tags with a password or restrict them to groups.
 
@@ -12,7 +12,7 @@ A [Flarum](https://flarum.org) extension. Protect tags with a password or restri
 - Changing the password locks the tag again for everyone.
 - Locked discussions are left out of discussion lists, search, user profiles and notifications.
 - Guests are asked to log in before they can unlock a tag.
-- Admins see every tag.
+- Admins are never locked out.
 
 Edit a tag in **Admin → Tags** to protect it.
 
