@@ -1,54 +1,75 @@
 <?php
 
+/*
+ * This file is part of datlechin/flarum-tag-passwords.
+ *
+ * Copyright (c) 2022 Ngo Quoc Dat.
+ *
+ * For the full copyright and license information, please view the LICENSE.md
+ * file that was distributed with this source code.
+ */
+
 namespace Datlechin\TagPasswords;
 
-use Datlechin\TagPasswords\Api\Controller\AuthController;
-use Datlechin\TagPasswords\Api\DiscussionResourceFields;
-use Datlechin\TagPasswords\Api\PostResourceFields;
-use Datlechin\TagPasswords\Api\TagResourceFields;
-use Flarum\Api\Resource\DiscussionResource;
-use Flarum\Api\Resource\PostResource;
+use Flarum\Api\Endpoint;
+use Flarum\Api\Resource;
 use Flarum\Discussion\Discussion;
+use Flarum\Discussion\Search\DiscussionSearcher;
 use Flarum\Extend;
+use Flarum\Post\Filter\PostSearcher;
+use Flarum\Search\Database\DatabaseSearchDriver;
 use Flarum\Tags\Api\Resource\TagResource;
 use Flarum\Tags\Tag;
+use Flarum\Tags\TagState;
 
 return [
     (new Extend\Frontend('forum'))
-        ->js(__DIR__ . '/js/dist/forum.js')
-        ->css(__DIR__ . '/less/forum.less'),
+        ->js(__DIR__.'/js/dist/forum.js')
+        ->css(__DIR__.'/less/forum.less'),
 
     (new Extend\Frontend('admin'))
-        ->js(__DIR__ . '/js/dist/admin.js'),
+        ->js(__DIR__.'/js/dist/admin.js'),
 
-    new Extend\Locales(__DIR__ . '/locale'),
+    new Extend\Locales(__DIR__.'/locale'),
+
+    (new Extend\ServiceProvider())
+        ->register(TagPasswordsServiceProvider::class),
+
+    (new Extend\Model(Tag::class))
+        ->cast('protected_groups', 'array'),
+
+    (new Extend\Model(TagState::class))
+        ->cast('is_unlocked', 'boolean'),
 
     (new Extend\ApiResource(TagResource::class))
-        ->fields(TagResourceFields::class),
+        ->fields(Api\TagResourceFields::class)
+        ->endpoints(Api\TagResourceEndpoints::class),
 
-    (new Extend\ApiResource(DiscussionResource::class))
-        ->fields(DiscussionResourceFields::class)
-        ->field('slug', [DiscussionResourceFields::class, 'slug'])
-        ->field('title', [DiscussionResourceFields::class, 'title']),
+    (new Extend\ApiResource(Resource\DiscussionResource::class))
+        ->fields(Api\DiscussionResourceFields::class)
+        ->field(['title', 'slug', 'user', 'lastPostedUser'], Api\ProtectDiscussionFields::class)
+        ->endpoint(Endpoint\Show::class, Api\ProtectDiscussionShow::class),
 
-    (new Extend\ApiResource(PostResource::class))
-        ->fields(PostResourceFields::class)
-        ->field('content', [PostResourceFields::class, 'content'])
-        ->field('contentHtml', [PostResourceFields::class, 'contentHtml']),
+    (new Extend\ApiResource(Resource\PostResource::class))
+        ->field(['content', 'contentHtml', 'user'], Api\ProtectPostFields::class),
+
+    (new Extend\ApiResource(Resource\ForumResource::class))
+        ->fields(Api\ForumResourceFields::class),
+
+    (new Extend\ModelVisibility(Discussion::class))
+        ->scope(Access\ScopeDiscussionVisibility::class),
 
     (new Extend\Policy())
-        ->modelPolicy(Discussion::class, Policy\DiscussionPolicy::class)
-        ->modelPolicy(Tag::class, Policy\TagPolicy::class),
+        ->modelPolicy(Discussion::class, Access\DiscussionPolicy::class)
+        ->modelPolicy(Tag::class, Access\TagPolicy::class),
 
-    (new Extend\Routes('api'))
-        ->post('/datlechin/tag-passwords/auth', 'datlechin-tag-passwords.auth', AuthController::class),
+    (new Extend\SearchDriver(DatabaseSearchDriver::class))
+        ->addMutator(DiscussionSearcher::class, Search\HideLockedDiscussions::class)
+        ->addMutator(PostSearcher::class, Search\HideLockedPosts::class),
 
-    (new Extend\Settings())
-        ->default('flarum-tag-passwords.display_unlock_icon', true)
-        ->default('flarum-tag-passwords.display_protected_tag_from_sidebar', true)
-        ->default('flarum-tag-passwords.display_protected_tag_from_tags_page', true)
-        ->default('flarum-tag-passwords.display_protected_tag_from_discussion_list', false)
-        ->default('flarum-tag-passwords.display_discussion_avatar', false)
-        ->default('flarum-tag-passwords.display_protected_tag_from_post_list', false)
-        ->default('flarum-tag-passwords.display_protected_tag_from_discussion_page', true),
+    (new Extend\Notification())
+        ->beforeSending(Notification\SkipLockedRecipients::class),
+
+    (new Extend\ThrottleApi())
+        ->set('tagPasswordAttempts', UnlockThrottler::class),
 ];
