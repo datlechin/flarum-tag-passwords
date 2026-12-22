@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-22
 
 ### Security
 
@@ -36,3 +36,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Breaking:** The tag attributes `isLockedIconDisplayed` and `isProtectedTagDisplayedFor*`. Use the forum attributes `showUnlockedTagIcon`, `showLockedTagsInSidebar` and `showLockedTagsOnTagsPage`.
 - **Breaking:** The discussion attributes `protectedPasswordTags`, `protectedGroupPermissionTags`, `numberOfProtectedTags` and `isProtectedTagDisplayedFor*`. Use the discussion attribute `isUnlocked` and the forum attribute `canOpenLockedDiscussions`.
 - **Breaking:** The post attribute `isUnlocked`.
+
+[2.0.0]: https://github.com/datlechin/flarum-tag-passwords/releases/tag/v2.0.0
