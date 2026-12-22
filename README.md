@@ -46,6 +46,10 @@ No group has these by default.
 | Show locked posts on user profiles | Posts from locked discussions on profiles, without their content. |
 | Open locked discussions from a link | The discussion page of a locked discussion, with a form to unlock it. |
 
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
+
 ## Links
 
 - [Packagist](https://packagist.org/packages/datlechin/flarum-tag-passwords)
