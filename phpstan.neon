@@ -1,0 +1,13 @@
+includes:
+  - vendor/flarum/phpstan/extension.neon
+
+parameters:
+  level: 9
+  paths:
+    - extend.php
+    - src
+  databaseMigrationsPath: ['migrations']
+  ignoreErrors:
+    # A column this extension adds to the tags table, and a relation added by Tags.
+    - '#Access to an undefined property Flarum\\Tags\\Tag::\$password#'
+    - '#Access to an undefined property Flarum\\Discussion\\Discussion::\$tags#'
